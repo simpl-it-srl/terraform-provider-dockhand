@@ -15,6 +15,8 @@ permissions:
 
 jobs:
   discover:
+    # Needs the GitHub API or GitHub-only services; runs on the GitHub mirror only.
+    if: ${{ startsWith(github.server_url, 'https://github.com') }}
     name: Discover Dockhand Release
     runs-on: ubuntu-latest
     outputs:
@@ -45,6 +47,8 @@ jobs:
           echo "Testing Dockhand image: \`${{ steps.pick.outputs.image }}\`" >> "${GITHUB_STEP_SUMMARY}"
 
   validate:
+    # Needs the GitHub API or GitHub-only services; runs on the GitHub mirror only.
+    if: ${{ startsWith(github.server_url, 'https://github.com') }}
     name: Validate Provider Against Dockhand Release
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -85,7 +89,8 @@ jobs:
 
   report_failure:
     name: Report Compatibility Failure
-    if: failure()
+    # Needs the GitHub API or GitHub-only services; runs on the GitHub mirror only.
+    if: ${{ startsWith(github.server_url, 'https://github.com') && (failure()) }}
     needs: [discover, validate]
     runs-on: ubuntu-latest
     steps:

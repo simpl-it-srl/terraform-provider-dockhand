@@ -8,6 +8,8 @@ permissions:
 
 jobs:
   quality:
+    # Forgejo is the source of truth; skip on the GitHub backup mirror.
+    if: ${{ !startsWith(github.server_url, 'https://github.com') }}
     name: Vet, Lint, Staticcheck
     runs-on: ubuntu-latest
 

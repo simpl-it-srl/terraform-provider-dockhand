@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   test:
+    # Forgejo is the source of truth; skip on the GitHub backup mirror.
+    if: ${{ !startsWith(github.server_url, 'https://github.com') }}
     name: Lint, Test, Build
     runs-on: ubuntu-latest
 

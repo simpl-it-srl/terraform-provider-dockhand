@@ -17,6 +17,8 @@ permissions:
 
 jobs:
   shellcheck:
+    # Forgejo is the source of truth; skip on the GitHub backup mirror.
+    if: ${{ !startsWith(github.server_url, 'https://github.com') }}
     name: shellcheck
     runs-on: ubuntu-latest
     steps:

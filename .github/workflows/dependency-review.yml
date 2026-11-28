@@ -9,7 +9,8 @@ permissions:
 jobs:
   dependency-review:
     name: dependency-review
-    if: ${{ vars.ENABLE_DEPENDENCY_REVIEW == 'true' }}
+    # Needs the GitHub API or GitHub-only services; runs on the GitHub mirror only.
+    if: ${{ startsWith(github.server_url, 'https://github.com') && (vars.ENABLE_DEPENDENCY_REVIEW == 'true') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

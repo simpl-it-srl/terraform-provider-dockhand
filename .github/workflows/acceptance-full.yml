@@ -23,6 +23,8 @@ concurrency:
 
 jobs:
   full:
+    # Forgejo is the source of truth; skip on the GitHub backup mirror.
+    if: ${{ !startsWith(github.server_url, 'https://github.com') }}
     name: Full Recursive Acceptance
     runs-on: ubuntu-latest
     timeout-minutes: 70

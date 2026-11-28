@@ -15,6 +15,8 @@ permissions:
 
 jobs:
   analyze:
+    # Needs the GitHub API or GitHub-only services; runs on the GitHub mirror only.
+    if: ${{ startsWith(github.server_url, 'https://github.com') }}
     name: Analyze (Go)
     runs-on: ubuntu-latest
     strategy:

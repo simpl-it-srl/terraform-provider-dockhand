@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   validate:
+    # Needs the GitHub API or GitHub-only services; runs on the GitHub mirror only.
+    if: ${{ startsWith(github.server_url, 'https://github.com') }}
     name: Require linked issue and mark in-progress
     runs-on: ubuntu-latest
     steps:
